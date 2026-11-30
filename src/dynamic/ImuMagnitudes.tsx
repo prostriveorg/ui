@@ -37,7 +37,7 @@ const METRICS: readonly {
 
 /**
  * Three compact magnitude traces for one movement sensor: acceleration, angular speed and
- * magnetic field. Left is solid, right dashed. This is a technician overview; per-axis detail
+ * magnetic field. This is a technician overview; per-axis detail
  * remains available in `ImuSignals` and `ImuAxes`.
  */
 export function ImuMagnitudes({
@@ -232,7 +232,7 @@ export function ImuMagnitudes({
             canvases.current[index] = node;
           }}
           role="img"
-          aria-label={`${metric.label}, left solid and right dashed`}
+          aria-label={metric.label}
           style={{ width: '100%', height: '100%', display: 'block' }}
         />
       </div>

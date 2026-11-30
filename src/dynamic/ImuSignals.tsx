@@ -169,7 +169,6 @@ export function ImuSignals({
         ctx.moveTo(x(event.tMs), 26);
         ctx.lineTo(x(event.tMs), 267);
         ctx.strokeStyle = CHART_COLORS.movementMarker;
-        ctx.setLineDash([3, 4]);
         ctx.stroke();
         ctx.setLineDash([]);
       }
@@ -273,7 +272,7 @@ export function ImuSignals({
           width={960}
           height={300}
           role="img"
-          aria-label="Accelerometer and angular-speed traces, left solid and right dashed, aligned in sample time"
+          aria-label="Accelerometer and angular-speed traces, aligned in sample time"
           style={{
             width: '100%',
             height: 300,
@@ -294,7 +293,7 @@ export function ImuSignals({
         </Text>
         {markers.length > 0 && (
           <Text size="xs" c="dimmed">
-            Dashed markers: pressure-derived contact / release.{' '}
+            Markers: pressure-derived contact / release.{' '}
             {markers
               .filter((m) => m.tMs >= bounds.current.startMs && m.tMs <= bounds.current.endMs)
               .slice(0, 4)

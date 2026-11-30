@@ -202,7 +202,7 @@ export function LiveSignalPlot({
       <canvas
         ref={canvas}
         role="img"
-        aria-label="Left (solid) and right (dashed) mean channel signal over the last ten seconds of live preview. Breaks are preview gaps."
+        aria-label="Left and right mean channel signal over the last ten seconds of live preview. Breaks are preview gaps."
         style={{
           width: '100%',
           height: fill ? 0 : height,

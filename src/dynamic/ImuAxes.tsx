@@ -257,7 +257,7 @@ export function ImuAxes({
           width={960}
           height={420}
           role="img"
-          aria-label="Acceleration and angular speed for all three sensor axes, left solid and right dashed"
+          aria-label="Acceleration and angular speed for all three sensor axes"
           style={{ width: '100%', height: 420, display: 'block' }}
         />
         {empty && (

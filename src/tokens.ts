@@ -6,10 +6,10 @@ export const FOOT_COLORS: Readonly<Record<Foot, string>> = Object.freeze({
   Right: '#c34726',
 });
 
-/** Left is solid, Right dashed, so a pair of traces never relies on colour alone. */
+/** Traces stay solid; paired feet are distinguished by colour. */
 export const FOOT_DASH: Readonly<Record<Foot, number[]>> = Object.freeze({
   Left: [] as number[],
-  Right: [7, 4],
+  Right: [] as number[],
 });
 
 /**

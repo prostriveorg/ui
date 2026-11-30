@@ -121,7 +121,7 @@ unless the source binds to a complete mapping:
 
 ## Components (`@prostriveorg/ui/dynamic`)
 
-- `LiveSignalPlot`, `FootLegend` — paired Left (solid) / Right (dashed) mean channel signal,
+- `LiveSignalPlot`, `FootLegend` — paired Left / Right mean channel signal,
   last 10 s, box-timestamp axis, markers; canvas at ≤ 30 Hz by default (`maxFps` for a kiosk).
 - `PressureField`, `PressureGrid` — raw channel grid, or mapped insole (smooth field, pads,
   signal path) for an eligible source; readout of highest channel and channel mean.

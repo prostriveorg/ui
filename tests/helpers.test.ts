@@ -31,10 +31,10 @@ test('format helpers', () => {
   assert.equal(unitsCaption('kPa'), 'kPa');
 });
 
-test('foot tokens never rely on colour alone', () => {
+test('foot traces stay solid and use distinct colours', () => {
   assert.notEqual(FOOT_COLORS.Left, FOOT_COLORS.Right);
   assert.deepEqual(FOOT_DASH.Left, []);
-  assert.ok(FOOT_DASH.Right.length > 0);
+  assert.deepEqual(FOOT_DASH.Right, []);
 });
 
 test('signal readout preserves raw amplitudes, zero readings and missing data', () => {
