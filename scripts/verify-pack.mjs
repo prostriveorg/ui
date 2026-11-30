@@ -48,9 +48,11 @@ execFileSync(isWindows ? 'yarn.cmd' : 'yarn', ['-s', 'build'], {
   stdio: 'inherit',
   shell: isWindows,
 });
-const [packed] = JSON.parse(
+// npm 12 reports an object keyed by package name; npm 11 and earlier report an array.
+const packReport = JSON.parse(
   run('npm', ['pack', '--json', '--ignore-scripts', '--pack-destination', packDir], root),
 );
+const [packed] = Array.isArray(packReport) ? packReport : Object.values(packReport);
 const tarball = join(packDir, packed.filename);
 const files = packed.files.map((file) => file.path);
 console.log(`packed ${packed.filename}: ${files.length} files, ${packed.size} bytes`);
