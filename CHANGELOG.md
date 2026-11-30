@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — solid chart traces (2026-11-30)
+
+- Keep all foot traces and contact/release markers solid; feet remain distinguished by colour.
+
 ## 0.1.0 — initial extraction (2026-11-22)
 
 Live dynamic-analysis presentation extracted from the ProStrive web application

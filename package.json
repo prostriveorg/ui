@@ -1,6 +1,6 @@
 {
   "name": "@prostriveorg/ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "ProStrive shared live dynamic-analysis UI: paired signal plot, channel grid, insole field, movement sensors and recording status.",
   "license": "UNLICENSED",
   "author": "ProStrive",
