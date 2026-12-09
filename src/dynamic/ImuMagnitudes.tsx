@@ -169,7 +169,7 @@ export function ImuMagnitudes({
               last = null;
               continue;
             }
-            if (last === null || point.breakBefore || point.tMs - last > 30)
+            if (last === null || (point.breakBefore ?? point.tMs - last > 30) || point.tMs <= last)
               context.moveTo(x(point.tMs), y(value));
             else context.lineTo(x(point.tMs), y(value));
             last = point.tMs;

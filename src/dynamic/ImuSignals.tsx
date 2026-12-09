@@ -148,7 +148,7 @@ export function ImuSignals({
               last = null;
               continue;
             }
-            if (!last || p.breakBefore || p.tMs - last.tMs > 30 || p.tMs <= last.tMs)
+            if (!last || (p.breakBefore ?? p.tMs - last.tMs > 30) || p.tMs <= last.tMs)
               ctx.moveTo(x(p.tMs), y(value));
             else ctx.lineTo(x(p.tMs), y(value));
             last = p;

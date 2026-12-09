@@ -172,8 +172,7 @@ export function ImuAxes({
               const py = y(value);
               if (
                 last === null ||
-                item.point.breakBefore ||
-                item.point.tMs - last > 30 ||
+                (item.point.breakBefore ?? item.point.tMs - last > 30) ||
                 item.point.tMs <= last
               )
                 context.moveTo(px, py);

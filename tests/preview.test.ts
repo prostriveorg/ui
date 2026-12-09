@@ -95,15 +95,38 @@ test('duplicates do not refresh freshness; gaps and source resets break traces',
   assert.equal(buffer.latest?.breakBefore, true);
   buffer.push(parseSample(sampleFrame('Right', 12), 1220)!);
   assert.equal(buffer.latest?.breakBefore, false);
+  // A skipped box timestamp breaks the trace even when arrival is on time.
+  buffer.push(parseSample(sampleFrame('Right', 17), 1240)!);
+  assert.equal(buffer.latest?.breakBefore, true);
   // A source reset (counter back to 0) is a continuity break, never a continuation.
-  buffer.push(parseSample(sampleFrame('Right', 0), 1240)!);
+  buffer.push(parseSample(sampleFrame('Right', 0), 1260)!);
   assert.equal(buffer.latest?.breakBefore, true);
-  assert.equal(buffer.gaps, 2);
-  // A skipped box timestamp (> 30 ms) breaks the trace even when arrival is on time.
-  buffer.push(parseSample(sampleFrame('Right', 5), 1260)!);
-  assert.equal(buffer.latest?.breakBefore, true);
+  buffer.push(parseSample(sampleFrame('Right', 5), 1280)!);
+  assert.equal(buffer.latest?.breakBefore, false);
+  assert.equal(buffer.gaps, 3);
   assert.equal(previewStatus(buffer, 1240, false, true), 'Disconnected');
   assert.equal(previewStatus(buffer, 1240, true, false), 'Preview off');
+});
+
+test('continuity follows each foot cadence and reaches the movement chart points', () => {
+  const buffers = createPreviewBuffers();
+  for (const [foot, intervalMs] of [
+    ['Left', 40],
+    ['Right', 5],
+  ] as const) {
+    for (const frame of [0, 1, 2, 6]) {
+      const envelope = sampleFrame(foot, frame);
+      envelope.sample.unified_ts_ns = frame * intervalMs * 1_000_000;
+      ingestSample(buffers, envelope, frame * intervalMs);
+    }
+  }
+  const points = imuPoints({ buffers, connected: true }, 240);
+  for (const foot of ['Left', 'Right'] as const) {
+    assert.deepEqual(
+      points[foot].map((point) => point.breakBefore),
+      [false, false, false, true],
+    );
+  }
 });
 
 test('per-foot missing, stale and disconnected states stay separate', () => {

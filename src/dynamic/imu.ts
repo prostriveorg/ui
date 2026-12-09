@@ -17,6 +17,7 @@ export type ImuPair = [ImuReading, ImuReading];
 export interface ImuPoint {
   tMs: number;
   imus?: ImuPair;
+  /** Source continuity decision. Omit it to use the chart's time-gap fallback. */
   breakBefore?: boolean;
 }
 export type ImuPoints = Record<'Left' | 'Right', ImuPoint[]>;

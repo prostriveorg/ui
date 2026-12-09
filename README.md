@@ -87,8 +87,9 @@ All in `@prostriveorg/ui/dynamic/data`.
   (1200 points, 10 s window). `ingestSample(buffers, envelope, performance.now())` decodes and
   appends, returning `accepted`, `duplicate` or `rejected`. Buffers are mutated in place and
   read by canvases on animation frames: sample arrival never re-renders React.
-- **Continuity** — a point has `breakBefore` after late arrival (> 250 ms), a skipped box
-  timestamp (> 30 ms), or a counter/timestamp that goes backwards (source reset); `gaps`
+- **Continuity** — a point has `breakBefore` after late arrival (> 250 ms), a box timestamp
+  step above three times the median of the last 32 steps, or a counter or timestamp that fails
+  to advance. A reset clears the learned spacing. The `gaps` counter
   counts them. Traces break there.
 - **Availability** — `LivePreview = { buffers, connected, subscribed? }`. `footStatus` and
   `previewKinds` give each foot `receiving`, `interrupted` (stale > 1 s), `waiting` (no

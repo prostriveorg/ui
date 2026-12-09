@@ -86,6 +86,14 @@ export interface PreviewSeries {
   points(now: number): PreviewPoint[];
 }
 
+function median(values: number[]): number {
+  if (!values.length) return 0;
+  // oxlint-disable-next-line unicorn/no-array-sort -- Fresh array; ES2020 target has no toSorted.
+  const sorted = values.slice().sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
 /** Rolling browser preview only; never used as the recording or upload source. */
 export class PreviewBuffer implements PreviewSeries {
   private slots: (PreviewPoint | undefined)[] = Array.from({ length: PREVIEW_CAPACITY });
@@ -95,16 +103,26 @@ export class PreviewBuffer implements PreviewSeries {
   count = 0;
   /** Breaks in the live view (late, reversed or skipped samples). The box recording is separate. */
   gaps = 0;
+  /** Recent positive timestamp steps for this source, in nanoseconds. */
+  private spacings: number[] = [];
   push(point: PreviewPoint): boolean {
     const previous = this.latest;
     if (previous && previous.tick === point.tick && previous.timestampNs === point.timestampNs)
       return false;
-    point.breakBefore =
-      !!previous &&
-      (point.receivedAt - previous.receivedAt > 250 ||
-        BigInt(point.tick) <= BigInt(previous.tick) ||
-        BigInt(point.timestampNs) - BigInt(previous.timestampNs) > 30_000_000n ||
-        BigInt(point.timestampNs) <= BigInt(previous.timestampNs));
+    point.breakBefore = false;
+    if (previous) {
+      const step = BigInt(point.timestampNs) - BigInt(previous.timestampNs);
+      const reset = BigInt(point.tick) <= BigInt(previous.tick) || step <= 0n;
+      const late = point.receivedAt - previous.receivedAt > 250;
+      if (reset) this.spacings.length = 0;
+      const typicalStep = median(this.spacings);
+      const skipped = typicalStep > 0 && Number(step) > 3 * typicalStep;
+      point.breakBefore = reset || late || skipped;
+      if (!reset) {
+        this.spacings.push(Number(step));
+        if (this.spacings.length > 32) this.spacings.shift();
+      }
+    }
     if (point.breakBefore) this.gaps++;
     this.slots[this.cursor] = point;
     this.cursor = (this.cursor + 1) % PREVIEW_CAPACITY;
@@ -124,6 +142,7 @@ export class PreviewBuffer implements PreviewSeries {
   clear() {
     this.slots = Array.from({ length: PREVIEW_CAPACITY });
     this.cursor = this.size = this.count = this.gaps = 0;
+    this.spacings.length = 0;
     this.latest = null;
   }
 }
